@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102b50"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="وِصلة"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/wesla-192.png"><link rel="apple-touch-icon" href="/icons/wesla-192.png">
+<title>وِصلة | WESLA</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">و</span><span>وِصلة <small>WESLA</small></span></a>
+  <div class="top-actions"><span class="location">📍 ههيا، الشرقية</span><button id="installAppBtn" class="install-pill" onclick="installWesla()">＋ ثبّت وِصلة</button><button class="cart-pill" onclick="showCart()">🛒 السلة <b id="cartCount">0</b></button></div>
+</header>
+<nav class="rolebar">
+  <button class="role active" data-role="customer" onclick="setRole('customer')">🛍️ العميل</button>
+  <button class="role" data-role="merchant" onclick="setRole('merchant')">🏪 التاجر</button>
+  <button class="role" data-role="courier" onclick="setRole('courier')">🛵 المندوب</button>
+  <button class="role" data-role="admin" onclick="setRole('admin')">⚙️ الإدارة</button>
+</nav>
+<main>
+  <section id="customerView">
+    <section class="hero"><div><span class="eyebrow">كل احتياجاتك في مكان واحد</span><h1>طلبك يوصلك<br><em>لحد باب البيت.</em></h1><p>تسوّق من محلات منطقتك بسهولة مع وِصلة.</p></div><div class="hero-art">🛍️<span>🚚</span></div></section>
+    <div class="section-head"><div><h2>تسوّق الآن</h2><p>اختار من المنتجات المتاحة</p></div><input id="search" class="search" placeholder="ابحث عن منتج..." oninput="renderProducts()"></div>
+    <div class="chips" id="shopFilters"></div>
+    <div id="productGrid" class="product-grid"></div>
+  </section>
+  <section id="merchantView" class="hidden">
+    <div class="page-title"><div><h1>لوحة التاجر</h1><p>إدارة المنتجات ومتابعة الطلبات</p></div><span class="tag">متجر تجريبي</span></div>
+    <div class="panel"><h3>إضافة منتج جديد</h3><form id="productForm" class="form-grid"><label>اسم المنتج<input name="name" required placeholder="مثال: جبنة بيضاء"></label><label>المتجر<select name="shopId" id="productShop"></select></label><label>السعر بالجنيه<input name="price" type="number" min="1" step=".5" required></label><label>الوحدة<input name="unit" placeholder="كيلو / قطعة / عبوة"></label><label>الكمية<input name="stock" type="number" min="0" value="10"></label><label>القسم<input name="category" placeholder="بقالة / خضروات"></label><button class="primary" type="submit">＋ إضافة المنتج</button></form></div>
+    <div class="panel"><h3>المنتجات الحالية</h3><div id="merchantProducts"></div></div>
+    <div class="panel"><h3>طلبات المتاجر</h3><div id="merchantOrders"></div></div>
+  </section>
+  <section id="courierView" class="hidden">
+    <div class="page-title"><div><h1>لوحة المندوب</h1><p>تابع طلبات التوصيل وحدّث حالة التسليم</p></div><span class="tag">فريق وِصلة</span></div>
+    <div id="courierOrders" class="stack"></div>
+  </section>
+  <section id="adminView" class="hidden">
+    <div class="page-title"><div><h1>لوحة الإدارة</h1><p>نظرة عامة على تشغيل وِصلة</p></div><button class="outline" onclick="resetDemo()">إعادة بيانات التجربة</button></div>
+    <div id="adminStats" class="stats"></div>
+    <div class="panel"><h3>كل الطلبات</h3><div id="adminOrders"></div></div>
+    <div class="panel"><h3>المتاجر</h3><div id="adminShops"></div></div>
+  </section>
+</main>
+<div id="cartDrawer" class="drawer hidden"><div class="drawer-card"><div class="drawer-head"><h2>سلة مشترياتك</h2><button class="icon-btn" onclick="closeCart()">✕</button></div><div id="cartItems"></div><div id="cartSummary"></div><form id="checkoutForm"><h3>بيانات التوصيل</h3><label>الاسم<input name="customer" required placeholder="اسمك"></label><label>رقم الهاتف<input name="phone" required placeholder="01xxxxxxxxx"></label><label>العنوان بالتفصيل<input name="address" required placeholder="الشارع / المنطقة / علامة مميزة"></label><label>طريقة الدفع<select name="payment"><option value="cash">كاش عند الاستلام</option><option value="online">دفع إلكتروني (تجريبي)</option></select></label><button class="primary wide" type="submit">تأكيد الطلب</button></form></div></div>
+<div id="installHelp" class="install-help hidden" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle"><div class="install-help-card"><button class="icon-btn close-help" onclick="closeInstallHelp()" aria-label="إغلاق">✕</button><div class="install-logo">و</div><h2 id="installHelpTitle">ثبّت وِصلة على جهازك</h2><p id="installHelpText">أضف وِصلة إلى الشاشة الرئيسية للوصول السريع.</p><button class="primary wide" onclick="closeInstallHelp()">حسناً</button></div></div><div id="toast" class="toast"></div>
+<footer>وِصلة WESLA © 2026 <span>منطقتك أقرب مما تتخيل</span></footer>
+<script src="/app.js"></script>
+</body></html>

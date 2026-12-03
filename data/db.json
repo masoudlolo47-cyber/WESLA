@@ -1,0 +1,144 @@
+{
+  "shops": [
+    {
+      "id": 1,
+      "name": "سوبر ماركت البركة",
+      "category": "بقالة",
+      "area": "وسط ههيا",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "خضروات أبو أحمد",
+      "category": "خضروات وفاكهة",
+      "area": "شارع الجمهورية",
+      "active": true
+    },
+    {
+      "id": 3,
+      "name": "صيدلية الشفاء",
+      "category": "صيدلية",
+      "area": "المحطة",
+      "active": true
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "shopId": 1,
+      "name": "لبن كامل الدسم",
+      "category": "ألبان",
+      "price": 38,
+      "unit": "عبوة 1 لتر",
+      "stock": 30,
+      "active": true,
+      "emoji": "🥛"
+    },
+    {
+      "id": 2,
+      "shopId": 1,
+      "name": "أرز مصري",
+      "category": "بقالة",
+      "price": 32,
+      "unit": "كيلو",
+      "stock": 50,
+      "active": true,
+      "emoji": "🍚"
+    },
+    {
+      "id": 3,
+      "shopId": 1,
+      "name": "زيت عباد الشمس",
+      "category": "بقالة",
+      "price": 85,
+      "unit": "زجاجة",
+      "stock": 20,
+      "active": true,
+      "emoji": "🫗"
+    },
+    {
+      "id": 4,
+      "shopId": 2,
+      "name": "طماطم",
+      "category": "خضروات",
+      "price": 18,
+      "unit": "كيلو",
+      "stock": 40,
+      "active": true,
+      "emoji": "🍅"
+    },
+    {
+      "id": 5,
+      "shopId": 2,
+      "name": "موز",
+      "category": "فاكهة",
+      "price": 35,
+      "unit": "كيلو",
+      "stock": 24,
+      "active": true,
+      "emoji": "🍌"
+    },
+    {
+      "id": 6,
+      "shopId": 2,
+      "name": "خيار",
+      "category": "خضروات",
+      "price": 20,
+      "unit": "كيلو",
+      "stock": 29,
+      "active": true,
+      "emoji": "🥒"
+    },
+    {
+      "id": 7,
+      "shopId": 3,
+      "name": "مناديل ورقية",
+      "category": "مستلزمات",
+      "price": 25,
+      "unit": "عبوة",
+      "stock": 14,
+      "active": true,
+      "emoji": "🧻"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1001,
+      "customer": "masoud",
+      "phone": "011223345566",
+      "address": "hhhdddd;awwww",
+      "payment": "كاش عند الاستلام",
+      "items": [
+        {
+          "productId": 5,
+          "shopId": 2,
+          "name": "موز",
+          "price": 35,
+          "qty": 1
+        },
+        {
+          "productId": 6,
+          "shopId": 2,
+          "name": "خيار",
+          "price": 20,
+          "qty": 1
+        },
+        {
+          "productId": 7,
+          "shopId": 3,
+          "name": "مناديل ورقية",
+          "price": 25,
+          "qty": 1
+        }
+      ],
+      "subtotal": 80,
+      "delivery": 15,
+      "total": 95,
+      "status": "تم التسليم",
+      "courier": "مندوب وِصلة",
+      "createdAt": "2026-12-03T10:48:54.749Z"
+    }
+  ],
+  "nextProductId": 8,
+  "nextOrderId": 1002
+}
