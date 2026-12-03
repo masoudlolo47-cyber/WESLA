@@ -118,7 +118,7 @@ async function handler(req, res) {
     send(res, 200, data, mime[path.extname(full)] || 'application/octet-stream');
   });
 }
-http.createServer((req,res) => handler(req,res).catch(e => send(res, 500, { error: e.message || 'خطأ داخلي' }))).listen(PORT, '127.0.0.1', () => {
+http.createServer((req,res) => handler(req,res).catch(e => send(res, 500, { error: e.message || 'خطأ داخلي' }))).listen(PORT, '0.0.0.0', () => {
   console.log(`WESLA is running at http://localhost:${PORT}`);
   console.log('Keep this window open while using the app. Press Ctrl+C to stop.');
 });
